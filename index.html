@@ -514,9 +514,9 @@ function renderP5() {
   });
 }
 
-// ── Init: render first page ───────────────────────
-rendered['p0'] = true;
-renderP0();
+// ── Init: render all pages immediately ───────────
+const renderFns = {p0:renderP0,p1:renderP1,p2:renderP2,p3:renderP3,p4:renderP4,p5:renderP5};
+Object.keys(renderFns).forEach(id => { rendered[id]=true; renderFns[id](); });
 </script>
 </body>
 </html>
